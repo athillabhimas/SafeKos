@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Kos - SafeKos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .iphone {
+            width: 430px;
+            height: 932px;
+            background: #1a1a1a;
+            border-radius: 56px;
+            padding: 12px;
+            box-shadow: 0 0 0 1px #3a3a3a, 0 40px 80px rgba(0,0,0,0.6);
+            position: relative;
+        }
+
+        .screen {
+            width: 100%; height: 100%;
+            background: #fff;
+            border-radius: 46px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dynamic-island {
+            position: absolute;
+            top: 12px; left: 50%;
+            transform: translateX(-50%);
+            width: 120px; height: 34px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 100;
+        }
+
+        .content {
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .content::-webkit-scrollbar { display: none; }
+
+        .status-bar {
+            padding: 54px 24px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px; font-weight: 600;
+        }
+        .status-bar .icons { display: flex; gap: 6px; }
+
+        .header {
+            padding: 4px 20px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .header h2 { font-size: 15px; font-weight: 700; }
+        .header p  { font-size: 11px; color: #3CB371; }
+        .header-right { display: flex; gap: 14px; font-size: 17px; color: #444; }
+
+        .gallery { padding: 0 16px; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .gallery-grid img { width: 100%; height: 130px; object-fit: cover; }
+        .foto-tags { display: flex; gap: 8px; margin-top: 10px; }
+        .tag { background: #FFD700; border: none; border-radius: 20px; padding: 5px 12px; font-size: 11px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; }
+
+        .harga-rating {
+            padding: 14px 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .nama { font-size: 13px; color: #444; }
+        .harga { font-size: 18px; font-weight: 700; color: #3CB371; }
+        .harga span { font-size: 12px; font-weight: 400; color: #888; }
+        .rating { text-align: right; }
+        .bintang { color: #FFA500; font-size: 13px; }
+        .rating p { font-size: 11px; color: #666; margin-top: 2px; }
+
+        .trust {
+            margin: 14px 16px 0;
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .trust-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .trust-top span:first-child { font-size: 13px; font-weight: 600; }
+        .badge { background: #3CB371; color: #fff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+        .bar-bg { background: #e0e0e0; border-radius: 10px; height: 8px; margin-bottom: 8px; }
+        .bar-fill { background: #3CB371; height: 8px; border-radius: 10px; width: 89%; }
+        .trust-item { font-size: 11px; color: #555; display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+        .trust-item i { color: #3CB371; font-size: 10px; }
+
+        .info-biru {
+            margin: 14px 16px 0;
+            background: #1E90FF;
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: #fff;
+        }
+        .info-biru h3 { font-size: 14px; font-weight: 700; }
+        .alamat { font-size: 11px; color: #d0eaff; margin: 4px 0 12px; line-height: 1.5; }
+        .label { font-size: 10px; font-weight: 600; color: #a8d8ff; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .fas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .fas-item { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+        .fas-item i { color: #FFD700; font-size: 13px; width: 16px; }
+
+        .actions { padding: 16px 16px 12px; display: flex; gap: 10px; }
+        .btn-chat    { flex: 1; padding: 13px; border: 2px solid #1E90FF; background: #fff; color: #1E90FF; border-radius: 25px; font-size: 13px; font-weight: 700; font-family: 'Poppins', sans-serif; cursor: pointer; }
+        .btn-booking { flex: 1; padding: 13px; border: none; background: #FFD700; color: #222; border-radius: 25px; font-size: 13px; font-weight: 700; font-family: 'Poppins', sans-serif; cursor: pointer; }
+
+        .bottom-nav {
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0 16px;
+        }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+        .nav-item i    { font-size: 18px; color: #aaa; }
+        .nav-item span { font-size: 10px; color: #aaa; font-weight: 500; }
+        .nav-item.active .icon-bg { background: #3CB371; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+        .nav-item.active i    { color: #fff; font-size: 16px; }
+        .nav-item.active span { color: #3CB371; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="iphone">
+    <div class="screen">
+        <div class="dynamic-island"></div>
+        <div class="content">
+
+            <div class="status-bar">
+                <span>9:41</span>
+                <div class="icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-full"></i>
+                </div>
+            </div>
+
+            <div class="header">
+                <div class="header-left">
+                    <i class="fas fa-arrow-left" style="font-size:18px; color:#333; cursor:pointer;"></i>
+                    <div>
+                        <h2>Nestya Residence</h2>
+                        <p>Kebayoran Baru, Jakarta Selatan</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-share-alt"></i>
+                    <i class="far fa-bookmark"></i>
+                </div>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=400" alt="Depan">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400" alt="Dalam">
+                </div>
+                <div class="foto-tags">
+                    <button class="tag">Foto Pemilik</button>
+                    <button class="tag">Foto Realita</button>
+                    <button class="tag">Full Tour</button>
+                </div>
+            </div>
+
+            <div class="harga-rating">
+                <div>
+                    <p class="nama">Nestya Residence</p>
+                    <p class="harga">IDR 500K <span>/ Bulan</span></p>
+                </div>
+                <div class="rating">
+                    <div class="bintang">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>4.5 (124 ulasan)</p>
+                </div>
+            </div>
+
+            <div class="trust">
+                <div class="trust-top">
+                    <span>Indikator Kepercayaan</span>
+                    <span class="badge">89% Aman</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill"></div></div>
+                <div class="trust-item"><i class="fas fa-check-circle"></i> KTP pemilik terverifikasi</div>
+                <div class="trust-item"><i class="fas fa-check-circle"></i> Tidak ada laporan penipuan</div>
+                <div class="trust-item"><i class="fas fa-check-circle"></i> Sertifikat terbukti</div>
+            </div>
+
+            <div class="info-biru">
+                <h3>Nestya Residence</h3>
+                <p class="alamat">Jl. Mentari No. 15, Kebayoran Baru, Jakarta Selatan, DKI Jakarta, Indonesia</p>
+
+                <p class="label">Fasilitas</p>
+                <div class="fas-grid">
+                    <div class="fas-item"><i class="fas fa-wifi"></i> Wifi (200 Mbps)</div>
+                    <div class="fas-item"><i class="fas fa-utensils"></i> Meja Makan</div>
+                    <div class="fas-item"><i class="fas fa-snowflake"></i> Kulkas (Sharing)</div>
+                    <div class="fas-item"><i class="fas fa-tshirt"></i> Tempat Jemuran</div>
+                    <div class="fas-item"><i class="fas fa-couch"></i> Ruang Tamu</div>
+                </div>
+
+                <p class="label">Tempat Parkir</p>
+                <div class="fas-grid">
+                    <div class="fas-item"><i class="fas fa-car"></i> Mobil</div>
+                    <div class="fas-item"><i class="fas fa-bicycle"></i> Sepeda</div>
+                    <div class="fas-item"><i class="fas fa-motorcycle"></i> Sepeda Motor</div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-chat">Chat Pemilik</button>
+                <button class="btn-booking">Booking</button>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item">
+                    <i class="fas fa-home"></i><span>Home</span>
+                </div>
+                <div class="nav-item active">
+                    <div class="icon-bg"><i class="fas fa-search"></i></div>
+                    <span>Search</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-shield-alt"></i><span>Anti-Fraud</span>
+                </div>
+                <div class="nav-item">
+                    <i class="far fa-comment-alt"></i><span>Chat</span>
+                </div>
+                <div class="nav-item">
+                    <i class="far fa-star"></i><span>Review</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
