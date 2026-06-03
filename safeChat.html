@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Chat - SafeKos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==============================
+       SECTION 1: STATUS BAR
+  ============================== -->
+  <div class="status-bar" id="statusBar">
+    <span class="time">9:41</span>
+    <div class="status-icons">
+      <span>&#x1F4F6;</span>
+      <span>&#x1F4E1;</span>
+      <span>&#x1F50B;</span>
+    </div>
+  </div>
+
+  <!-- ==============================
+       SECTION 2: HEADER NAVIGASI ATAS
+  ============================== -->
+  <div class="header" id="headerNav">
+    <button class="back-btn" onclick="window.location.href='index.html'">&#8249;</button>
+    <div class="header-avatar">
+      <div class="avatar-circle">&#127968;</div>
+    </div>
+    <div class="header-title">Kost Griya Mahasiswa</div>
+    <button class="menu-btn">&#8942;</button>
+  </div>
+
+  <!-- ENCRYPTION BAR -->
+  <div class="encrypt-bar" id="encryptBar">
+    <span class="lock-icon">&#128274;</span>
+    Pesan dienkripsi end-to-end oleh SafeKos
+  </div>
+
+  <!-- ==============================
+       SECTION 3: AREA KONTEN CHAT
+  ============================== -->
+  <div class="chat-container" id="chatContainer">
+
+    <div class="msg-row bot-row">
+      <div class="msg-avatar bot-avatar">&#127968;</div>
+      <div class="bubble-wrap">
+        <div class="bubble bot-bubble">
+          Halo, selamat datang di SafeKos! Saya Pak Darmawan, pemilik Kos Griya Mahasiswa. Ada yang bisa saya bantu?
+        </div>
+        <div class="timestamp bot-ts">10.02 <span class="checkmark">&#10003;</span></div>
+      </div>
+    </div>
+
+    <div class="msg-row user-row">
+      <div class="bubble-wrap user-wrap">
+        <div class="bubble user-bubble">
+          Halo Pak, apakah masih ada kamar tersisa?
+        </div>
+        <div class="timestamp user-ts">10.03 <span class="checkmark">&#10003;</span> <span class="user-avatar-sm">&#128100;</span></div>
+      </div>
+    </div>
+
+    <div class="msg-row bot-row">
+      <div class="msg-avatar bot-avatar">&#127968;</div>
+      <div class="bubble-wrap">
+        <div class="bubble bot-bubble">
+          Masih ada 3 kamar, tipe standar AC &amp; deluxe. Harga mulai 850rb/bulan. Mau jadwalkan survei?
+        </div>
+        <div class="timestamp bot-ts">10.04 <span class="checkmark">&#10003;</span></div>
+      </div>
+    </div>
+
+    <div class="msg-row user-row">
+      <div class="bubble-wrap user-wrap">
+        <div class="bubble user-bubble">
+          Boleh. Berapa DP untuk reservasi kamarnya Pak?
+        </div>
+        <div class="timestamp user-ts">10.05 <span class="checkmark">&#10003;</span> <span class="user-avatar-sm">&#128100;</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==============================
+       SECTION 4: SMART DETECTION WARNING
+  ============================== -->
+  <div id="warningBox" class="warning-box hidden">
+    <div class="warning-inner">
+      <div class="warning-icon-wrap">
+        <span class="warning-triangle">&#9651;</span>
+      </div>
+      <div class="warning-content">
+        <div class="warning-title">SafeKos SMART Detection</div>
+        <div class="warning-text">
+          Terdeteksi pertanyaan tentang DP. Jangan transfer ke rekening pribadi pemilik! Bayar hanya melalui platform SafeKos yang terlindungi.
+        </div>
+        <button class="warning-action-btn" id="learnBtn">Pelajari cara bayar aman</button>
+      </div>
+    </div>
+    <button class="warning-close" id="closeWarningBtn">&#10005;</button>
+  </div>
+
+  <!-- ==============================
+       SECTION 5: MODAL CARA BAYAR AMAN
+  ============================== -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-shield">🛡️</span>
+        <span class="modal-title">Cara Bayar Aman di SafeKos</span>
+      </div>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="step-number">1</div>
+          <div class="step-text">
+            Klik tombol <strong>"Booking Sekarang"</strong> pada halaman detail kos, bukan transfer ke rekening pribadi pemilik.
+          </div>
+        </div>
+        <div class="modal-step">
+          <div class="step-number">2</div>
+          <div class="step-text">
+            Lakukan pembayaran melalui gateway resmi SafeKos. Dana ditahan oleh sistem hingga kamu konfirmasi check-in.
+          </div>
+        </div>
+        <div class="modal-step">
+          <div class="step-number">3</div>
+          <div class="step-text">
+            Simpan bukti transaksi dari SafeKos. Jika terjadi masalah, laporkan ke Anti-Fraud Center kami.
+          </div>
+        </div>
+        <div class="modal-step warning-step">
+          <div class="step-warn-icon">⚠️</div>
+          <div class="step-text warn-text">
+            Jangan pernah transfer DP/uang muka ke nomor rekening pribadi pemilik kos di luar platform!
+          </div>
+        </div>
+      </div>
+      <button class="modal-confirm-btn" id="confirmBtn">Saya Mengerti ✓</button>
+    </div>
+  </div>
+
+  <!-- ==============================
+       SECTION 6: INPUT AREA
+  ============================== -->
+  <div class="input-area" id="inputArea">
+    <div class="input-field-wrap">
+      <input
+        type="text"
+        id="chatInput"
+        class="chat-input"
+        placeholder="Typing..."
+        onkeydown="if(event.key==='Enter') sendMessage()"
+      >
+      <div class="input-tools">
+        <button class="tool-btn">&#128444;</button>
+        <button class="tool-btn">&#60;&#47;&#62;</button>
+        <button class="tool-btn">&#127908;</button>
+      </div>
+    </div>
+    <button class="send-btn" onclick="sendMessage()">&#8679;</button>
+  </div>
+
+  <!-- ==============================
+       SECTION 7: BOTTOM NAVIGASI BAWAH
+  ============================== -->
+  <div class="bottom-nav" id="bottomNav">
+    <a class="nav-item" href="index.html">
+      <span class="nav-icon">&#8962;</span>
+      <span class="nav-label">Home</span>
+    </a>
+    <a class="nav-item" href="search.html">
+      <span class="nav-icon">&#128269;</span>
+      <span class="nav-label">Search</span>
+    </a>
+    <a class="nav-item" href="antifraud.html">
+      <span class="nav-icon">&#128737;</span>
+      <span class="nav-label">Anti-Fraud</span>
+    </a>
+    <a class="nav-item active" href="safeChat.html">
+      <div class="nav-active-pill">
+        <span class="nav-icon-active">&#128172;</span>
+      </div>
+      <span class="nav-label">Chat</span>
+    </a>
+    <a class="nav-item" href="review.html">
+      <span class="nav-icon">&#11088;</span>
+      <span class="nav-label">Review</span>
+    </a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

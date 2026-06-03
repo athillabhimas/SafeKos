@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kost Griya Mahasiswa — Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-primary:   #1877F2;
+      --blue-dark:      #1565CC;
+      --green-bar:      #22C55E;
+      --green-bg:       #DCFCE7;
+      --star-gold:      #F59E0B;
+      --star-half:      #D1D5DB;
+      --red-badge:      #EF4444;
+      --amber-badge:    #F59E0B;
+      --text-primary:   #111827;
+      --text-secondary: #6B7280;
+      --text-muted:     #9CA3AF;
+      --surface:        #FFFFFF;
+      --bg-page:        #F3F4F6;
+      --border-light:   #E5E7EB;
+      --radius-sm:      8px;
+      --radius-md:      12px;
+      --radius-lg:      16px;
+      --shadow-card:    0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* =============================================
+       MOBILE SHELL — simulates phone viewport
+    ============================================= */
+    .phone-shell {
+      max-width: 390px;
+      margin: 0 auto;
+      background: var(--surface);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       STATUS BAR
+    ============================================= */
+    /* Status Bar Start */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px 6px;
+      background: var(--surface);
+    }
+    .status-bar .time {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-icons svg { display: block; }
+    /* Status Bar End */
+
+    /* =============================================
+       TOP NAV / HEADER
+    ============================================= */
+    /* Header Section Start */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .btn-back {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.15s;
+    }
+    .btn-back:hover { background: var(--bg-page); }
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FEF08A;
+      border: 2px solid #FDE047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .logo-badge svg { width: 28px; height: 28px; }
+    .nav-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    /* Header Section End */
+
+    /* =============================================
+       MAIN CONTENT SCROLL AREA
+    ============================================= */
+    /* Main Content Start */
+    .scroll-area {
+      overflow-y: auto;
+      background: var(--bg-page);
+      padding-bottom: 80px;
+    }
+
+    /* =============================================
+       ADD REVIEW BANNER
+    ============================================= */
+    /* Add Review Banner Start */
+    .add-review-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      margin-bottom: 8px;
+    }
+    .btn-add-review {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+    .btn-add-review:hover  { background: var(--blue-dark); }
+    .btn-add-review:active { transform: scale(0.97); }
+    .btn-add-review svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .add-review-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-style: italic;
+      line-height: 1.4;
+    }
+    /* Add Review Banner End */
+
+    /* =============================================
+       RATING SUMMARY CARD
+    ============================================= */
+    /* Rating Summary Card Start */
+    .rating-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      margin: 0 12px 8px;
+      padding: 20px 20px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .overall-score {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .overall-score .score-number {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    /* Star Row */
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      margin: 6px 0 5px;
+    }
+    .star {
+      width: 24px;
+      height: 24px;
+    }
+    .star-full  { color: var(--star-gold); }
+    .star-half  { color: var(--star-gold); }
+    .star-empty { color: var(--star-half); }
+    .review-count {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Category Bars */
+    .category-bars { margin-top: 14px; }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .bar-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      width: 130px;
+      flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1;
+      height: 8px;
+      background: #E5E7EB;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--green-bar);
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .bar-score {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      width: 24px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    /* Rating Summary Card End */
+
+    /* =============================================
+       REVIEW CARDS
+    ============================================= */
+    /* Review Cards Section Start */
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 12px;
+      margin-top: 8px;
+    }
+    .review-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    /* Review Card Header */
+    .review-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .reviewer-info .reviewer-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .reviewer-info .reviewer-stay {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Score Badge */
+    .score-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .score-badge svg { width: 14px; height: 14px; }
+    .badge-amber { background: var(--amber-badge); }
+    .badge-red   { background: var(--red-badge); }
+
+    .review-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    /* Review Body Text */
+    .review-body {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    .review-body.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .read-more-btn {
+      background: none;
+      border: none;
+      color: var(--blue-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0 0;
+      display: inline-block;
+    }
+    /* Review Cards Section End */
+
+    /* =============================================
+       BOTTOM NAVIGATION BAR
+    ============================================= */
+    /* Bottom Nav Bar Start */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: stretch;
+      height: 64px;
+      z-index: 100;
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+      padding: 8px 4px;
+      transition: background 0.15s;
+      border-radius: 0;
+    }
+    .nav-item:hover { background: var(--bg-page); }
+    .nav-item svg { width: 22px; height: 22px; }
+    .nav-item span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .nav-item.active span { color: var(--blue-primary); }
+    .nav-item.active svg  { color: var(--blue-primary); }
+    /* Active Review tab — green pill */
+    .nav-item.active-review {
+      position: relative;
+    }
+    .nav-item.active-review .nav-pill {
+      background: #16A34A;
+      border-radius: 99px;
+      padding: 6px 18px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-item.active-review .nav-pill svg   { color: #FFFFFF; }
+    .nav-item.active-review .nav-pill span  { color: #FFFFFF; }
+    /* Bottom Nav Bar End */
+  </style>
+</head>
+<body>
+
+<!-- Phone Shell Wrapper -->
+<div class="phone-shell" role="main">
+
+  <!-- ===== Status Bar Start ===== -->
+  <div class="status-bar" aria-hidden="true">
+    <span class="time">9:41</span>
+    <div class="status-icons">
+      <!-- Signal bars -->
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none">
+        <rect x="0"  y="8" width="3" height="4" rx="0.5" fill="#111827"/>
+        <rect x="4.5" y="5.5" width="3" height="6.5" rx="0.5" fill="#111827"/>
+        <rect x="9"  y="3" width="3" height="9" rx="0.5" fill="#111827"/>
+        <rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="#111827"/>
+      </svg>
+      <!-- WiFi -->
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+        <path d="M8 9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" fill="#111827"/>
+        <path d="M3.5 6.5a6.5 6.5 0 0 1 9 0" stroke="#111827" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M1 4A9.5 9.5 0 0 1 15 4" stroke="#111827" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <!-- Battery -->
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+        <rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="#111827" stroke-width="1"/>
+        <rect x="22" y="3.5" width="2.5" height="5" rx="1.5" fill="#111827" opacity="0.4"/>
+        <rect x="2" y="2" width="18" height="8" rx="2.5" fill="#111827"/>
+      </svg>
+    </div>
+  </div>
+  <!-- ===== Status Bar End ===== -->
+
+  <!-- ===== Header Section Start ===== -->
+  <header class="top-nav" role="banner">
+    <button class="btn-back" aria-label="Kembali">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <!-- Logo badge with house icon -->
+    <div class="logo-badge" aria-hidden="true">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M4 13L14 4l10 9" stroke="#78716C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="7" y="13" width="14" height="11" rx="1" fill="#A8A29E" stroke="#78716C" stroke-width="1.2"/>
+        <rect x="11" y="18" width="6" height="6" rx="0.5" fill="#FEF08A"/>
+      </svg>
+    </div>
+    <h1 class="nav-title">Kost Griya Mahasiswa</h1>
+  </header>
+  <!-- ===== Header Section End ===== -->
+
+  <!-- ===== Scrollable Content Start ===== -->
+  <div class="scroll-area">
+
+    <!-- ===== Add Review Banner Start ===== -->
+    <section class="add-review-banner" aria-label="Tambah ulasan">
+      <button class="btn-add-review" id="btn-add-review" aria-label="Tambah review baru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Tambah<br/>Review
+      </button>
+      <p class="add-review-note">*Hanya tersedia untuk penghuni terverifikasi.</p>
+    </section>
+    <!-- ===== Add Review Banner End ===== -->
+
+    <!-- ===== Rating Summary Card Start ===== -->
+    <section class="rating-card" aria-label="Ringkasan penilaian">
+      <div class="overall-score">
+        <div class="score-number" aria-label="Nilai keseluruhan 4.8">4.8</div>
+        <!-- Stars -->
+        <div class="stars-row" aria-label="4.8 dari 5 bintang" role="img">
+          <!-- 4 full stars -->
+          <svg class="star star-full" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star star-full" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star star-full" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="star star-full" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <!-- 1 half star using clip trick -->
+          <svg class="star" viewBox="0 0 24 24" width="24" height="24">
+            <defs>
+              <linearGradient id="half-grad">
+                <stop offset="50%" stop-color="#F59E0B"/>
+                <stop offset="50%" stop-color="#D1D5DB"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#half-grad)" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <p class="review-count">Berdasarkan 128 ulasan</p>
+      </div>
+
+      <!-- Category Bars -->
+      <div class="category-bars" role="list" aria-label="Penilaian per kategori">
+        <div class="bar-row" role="listitem">
+          <span class="bar-label">Keamanan</span>
+          <div class="bar-track" aria-label="Keamanan 4.9 dari 5">
+            <div class="bar-fill" data-score="4.9" style="width: 0%"></div>
+          </div>
+          <span class="bar-score">4.9</span>
+        </div>
+        <div class="bar-row" role="listitem">
+          <span class="bar-label">Kebersihan</span>
+          <div class="bar-track" aria-label="Kebersihan 4.7 dari 5">
+            <div class="bar-fill" data-score="4.7" style="width: 0%"></div>
+          </div>
+          <span class="bar-score">4.7</span>
+        </div>
+        <div class="bar-row" role="listitem">
+          <span class="bar-label">Keramahan Pemilik</span>
+          <div class="bar-track" aria-label="Keramahan Pemilik 4.8 dari 5">
+            <div class="bar-fill" data-score="4.8" style="width: 0%"></div>
+          </div>
+          <span class="bar-score">4.8</span>
+        </div>
+        <div class="bar-row" role="listitem">
+          <span class="bar-label">Privasi</span>
+          <div class="bar-track" aria-label="Privasi 4.5 dari 5">
+            <div class="bar-fill" data-score="4.5" style="width: 0%"></div>
+          </div>
+          <span class="bar-score">4.5</span>
+        </div>
+      </div>
+    </section>
+    <!-- ===== Rating Summary Card End ===== -->
+
+    <!-- ===== Review Cards Section Start ===== -->
+    <section class="reviews-list" aria-label="Daftar ulasan penghuni">
+
+      <!-- Review Card 1 — Marcel.G -->
+      <article class="review-card" aria-label="Ulasan dari Marcel.G">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <p class="reviewer-name">Marcel.G</p>
+            <p class="reviewer-stay">Penghuni 4 Bulan</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+            <div class="score-badge badge-amber" aria-label="Rating 4">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              4
+            </div>
+            <p class="review-meta">3 Bulan lalu</p>
+          </div>
+        </div>
+        <p class="review-body clamped" id="review-body-1">
+          Fasilitasnya oke, AC dingin, WiFi stabil. Hanya kadang air agak kecil pagi hari. Overall masih sangat worth it untuk harganya.
+        </p>
+        <button class="read-more-btn" data-target="review-body-1" aria-expanded="false">Selengkapnya</button>
+      </article>
+
+      <!-- Review Card 2 — Samsul Khan -->
+      <article class="review-card" aria-label="Ulasan dari Samsul Khan">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <p class="reviewer-name">Samsul Khan</p>
+            <p class="reviewer-stay">Penghuni 1 Tahun</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+            <div class="score-badge badge-red" aria-label="Rating 2">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              2
+            </div>
+            <p class="review-meta">3 Bulan lalu</p>
+          </div>
+        </div>
+        <p class="review-body clamped" id="review-body-2">
+          Pemilik sangat responsif dan jujur. Kondisi kamar 100% sesuai foto, tidak ada yang ditutup-tutupi. Lingkungan sekitar juga tenang dan nyaman untuk belajar. Highly recommended untuk mahasiswa!
+        </p>
+        <button class="read-more-btn" data-target="review-body-2" aria-expanded="false">Selengkapnya</button>
+      </article>
+
+      <!-- Review Card 3 — placeholder -->
+      <article class="review-card" aria-label="Ulasan dari Rina Wulandari">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <p class="reviewer-name">Rina Wulandari</p>
+            <p class="reviewer-stay">Penghuni 6 Bulan</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+            <div class="score-badge badge-amber" aria-label="Rating 5">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              5
+            </div>
+            <p class="review-meta">1 Bulan lalu</p>
+          </div>
+        </div>
+        <p class="review-body clamped" id="review-body-3">
+          Kamar bersih dan nyaman. Listrik token mudah diisi, internet cepat. Pemilik ramah dan selalu fast response kalau ada masalah. Parkir motor aman ada CCTV.
+        </p>
+        <button class="read-more-btn" data-target="review-body-3" aria-expanded="false">Selengkapnya</button>
+      </article>
+
+    </section>
+    <!-- ===== Review Cards Section End ===== -->
+
+  </div>
+  <!-- ===== Scrollable Content End ===== -->
+
+  <!-- ===== Bottom Navigation Bar Start ===== -->
+  <nav class="bottom-nav" role="navigation" aria-label="Navigasi utama">
+    <button class="nav-item" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" color="#6B7280">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+        <path d="M9 21V12h6v9"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" color="#6B7280">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <span>Search</span>
+    </button>
+    <button class="nav-item" aria-label="Anti-Fraud">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" color="#6B7280">
+        <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7l-9-5z"/>
+      </svg>
+      <span>Anti-Fraud</span>
+    </button>
+    <button class="nav-item" aria-label="Chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" color="#6B7280">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Chat</span>
+    </button>
+    <!-- Active Review Tab -->
+    <button class="nav-item active-review" aria-label="Review — halaman aktif" aria-current="page">
+      <div class="nav-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <line x1="9" y1="10" x2="15" y2="10"/>
+          <line x1="9" y1="14" x2="13" y2="14"/>
+        </svg>
+        <span>Review</span>
+      </div>
+    </button>
+  </nav>
+  <!-- ===== Bottom Navigation Bar End ===== -->
+
+</div>
+<!-- End Phone Shell -->
+
+<!-- =============================================
+     TOAST NOTIFICATION (for Add Review button)
+============================================= -->
+<div id="toast" style="
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:#111827; color:#fff; padding:10px 20px; border-radius:99px;
+  font-size:13px; font-weight:600; font-family:'Plus Jakarta Sans',sans-serif;
+  opacity:0; pointer-events:none; transition:all 0.25s ease; z-index:200;
+  white-space:nowrap;
+">Fitur hanya untuk penghuni terverifikasi</div>
+
+<script>
+  /* =============================================
+     JS — Behavior Logic
+  ============================================= */
+
+  /* 1. Animate rating bars on page load (IntersectionObserver)
+     Each .bar-fill has data-score="X.X". We convert to % of 5.
+  ============================================= */
+  const fills = document.querySelectorAll('.bar-fill');
+
+  const animateBars = () => {
+    fills.forEach(bar => {
+      const score = parseFloat(bar.dataset.score);
+      const pct   = (score / 5) * 100;
+      bar.style.width = pct + '%';
+    });
+  };
+
+  /* Use IntersectionObserver to trigger when card enters viewport */
+  const ratingCard = document.querySelector('.rating-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(animateBars, 150); /* slight delay for polish */
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  if (ratingCard) observer.observe(ratingCard);
+
+  /* =============================================
+     2. "Selengkapnya" / Read-More Toggle
+     Removes the clamped class and toggles button text.
+  ============================================= */
+  document.querySelectorAll('.read-more-btn').forEach(btn => {
+    /* Only show button if text is actually clamped */
+    const targetId = btn.dataset.target;
+    const para     = document.getElementById(targetId);
+
+    /* Hide button if content doesn't overflow */
+    if (para && para.scrollHeight <= para.clientHeight + 4) {
+      btn.style.display = 'none';
+    }
+
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      if (!expanded) {
+        para.classList.remove('clamped');
+        btn.textContent = 'Sembunyikan';
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        para.classList.add('clamped');
+        btn.textContent = 'Selengkapnya';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  /* =============================================
+     3. Add Review Button — Toast notification
+     Displays a temporary toast since the button
+     requires a verified tenant login.
+  ============================================= */
+  const toast   = document.getElementById('toast');
+  const addBtn  = document.getElementById('btn-add-review');
+  let toastTimer = null;
+
+  addBtn.addEventListener('click', () => {
+    clearTimeout(toastTimer);
+    toast.style.opacity  = '1';
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+    toastTimer = setTimeout(() => {
+      toast.style.opacity   = '0';
+      toast.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 2800);
+  });
+
+  /* =============================================
+     4. Bottom Nav tab switching
+     Clicking any nav item (except active-review)
+     updates the "active" appearance.
+  ============================================= */
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      /* Visual-only feedback; no real routing needed */
+      navItems.forEach(n => {
+        n.classList.remove('active');
+        /* Reset the active review pill if navigating away */
+        if (n.classList.contains('active-review') && n !== item) {
+          /* keep as-is in this demo */
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
