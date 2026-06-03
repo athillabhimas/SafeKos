@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeKos - Beranda & Detail Properti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="iphone-container">
+        
+        <div class="iphone-notch"></div>
+        
+        <header class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">📶 🛜 🔋</div>
+        </header>
+
+        <div class="app-header">
+            <div class="brand-identity">
+                <div class="logo-row">
+                    <div class="css-shield-logo"></div>
+                    <h1 class="logo-text">SafeKos</h1>
+                </div>
+                <p class="brand-slogan">Cari kos aman, transparan & terpercaya</p>
+            </div>
+            
+            <div class="search-box-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari kos, lokasi, nama kos, kampus....">
+                <span class="filter-icon">⚙️</span>
+            </div>
+        </div>
+
+        <main class="content-scroll-area">
+            
+            <div class="filter-button-group">
+                <button class="filter-pill active" data-filter="semua">Semua</button>
+                <button class="filter-pill" data-filter="verified">Kos terverifikasi</button>
+                <button class="filter-pill" data-filter="terdekat">Terdekat dari Kampus</button>
+            </div>
+            
+            <div class="meta-info-row">
+                <span class="total-available">Tersedia <strong id="kosCounter">3</strong> kos</span>
+                <a href="#" class="map-link">Lihat peta</a>
+            </div>
+
+            <div class="kos-vertical-container" id="kosList">
+                
+                <div class="kos-card" data-category="verified" data-name="kost putri de omah arbana" id="cardArbana">
+                    <div class="card-image-placeholder room-bg-1">
+                        <div class="badge-row">
+                            <span class="badge b-verified">✓ VERIFIED</span>
+                            <span class="badge b-fraud">ANTI-FRAUD</span>
+                        </div>
+                        <div class="kos-title-label">Kost Putri De Omah Arbana</div>
+                    </div>
+                </div>
+
+                <div class="kos-card" data-category="terdekat verified" data-name="kost putra melody melati" id="cardMelati">
+                    <div class="card-image-placeholder room-bg-2">
+                        <div class="badge-row">
+                            <span class="badge b-verified">✓ VERIFIED</span>
+                        </div>
+                        <div class="kos-title-label">Kost Putra Melody Melati</div>
+                    </div>
+                </div>
+
+                <div class="kos-card" data-category="verified" data-name="kost putri 9c & 9d temcyyy" id="cardTemcyyy">
+                    <div class="card-image-placeholder room-bg-3">
+                        <div class="badge-row">
+                            <span class="badge b-verified">✓ VERIFIED</span>
+                        </div>
+                        <div class="kos-title-label">Kost Putri 9C & 9D Temcyyy</div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <div class="ios-detail-sheet" id="detailSheet">
+            <div class="sheet-header">
+                <div class="sheet-drag-handle"></div>
+                <button class="close-sheet-btn" id="closeSheetBtn">✕</button>
+            </div>
+            <div class="sheet-body-content">
+                <h2 id="popupTitle">Nama Kost</h2>
+                <div class="popup-location-row">
+                    <span class="geo-pin">📍</span> <span id="popupLocation">Alamat Lengkap</span>
+                </div>
+                
+                <div class="ub-distance-box">
+                    <span class="campus-icon">🎓</span> 
+                    <span id="popupDistance">0.0 km ke Universitas Brawijaya (0 Menit)</span>
+                </div>
+
+                <div class="price-section">
+                    <h3>💵 Skema Pilihan Pembayaran:</h3>
+                    <div class="price-grid">
+                        <div class="price-tag-item"><span>Per Bulan:</span> <strong id="priceMonth">Rp 0</strong></div>
+                        <div class="price-tag-item"><span>Min 3 Bulan:</span> <strong id="price3Month">Rp 0</strong></div>
+                        <div class="price-tag-item"><span>Per 6 Bulan:</span> <strong id="price6Month">Rp 0</strong></div>
+                        <div class="price-tag-item"><span>Per 1 Tahun:</span> <strong id="priceYear">Rp 0</strong></div>
+                    </div>
+                </div>
+
+                <div class="facilities-section">
+                    <h3>🛏️ Fasilitas Kamar & Bersama:</h3>
+                    <ul id="popupFacilities">
+                        <li>Fasilitas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer class="bottom-navigation-bar">
+            <div class="nav-tab active" id="tabHome">
+                <span class="nav-emoji">🏠</span>
+                <span class="nav-text">Home</span>
+            </div>
+            <div class="nav-tab" id="tabSearch">
+                <span class="nav-emoji">🔍</span>
+                <span class="nav-text">Search</span>
+            </div>
+            <div class="nav-tab" id="tabAntiFraud">
+                <span class="nav-emoji">🛡️</span>
+                <span class="nav-text">Anti-Fraud</span>
+            </div>
+            <div class="nav-tab" id="tabChat">
+                <span class="nav-emoji">💬</span>
+                <span class="nav-text">Chat</span>
+            </div>
+            <div class="nav-tab" id="tabReview">
+                <span class="nav-emoji">⭐</span>
+                <span class="nav-text">Review</span>
+            </div>
+        </footer>
+
+        <div class="ios-home-indicator"></div>
+    </div>
+
+</body>
+<script src="script.js"></script>
+</html>
